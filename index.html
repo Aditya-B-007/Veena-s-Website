@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veena Dhruva | Counselor</title>
+    <style>
+        /* Base Styles & Calming Color Palette */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e0f7fa;
+            --accent-color: #00838f;
+            --text-color: #333333;
+            --bg-color: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            line-height: 1.6;
+        }
+
+        /* Typography & Layout */
+        h1, h2, h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        section {
+            padding: 80px 10%;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--bg-color);
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .phone-link {
+            color: var(--accent-color);
+            font-weight: bold;
+            text-decoration: none;
+            margin-right: 20px;
+            padding: 8px 15px;
+            border: 2px solid var(--accent-color);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .phone-link:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        /* Hero Section */
+        #hero {
+            background-color: var(--secondary-color);
+            text-align: center;
+            padding: 120px 10%;
+        }
+
+        #hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        #hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            color: #555;
+        }
+
+        .cta-button {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #005662;
+        }
+
+        /* About Section */
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1.5;
+            min-width: 300px;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        /* Grids for Skills & Education */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--accent-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 40px 10%;
+        }
+
+        footer a {
+            color: #e0f7fa;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- ANIMATIONS --- */
+        .hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.2s; }
+        .delay-2 { transition-delay: 0.4s; }
+        .delay-3 { transition-delay: 0.6s; }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .modal-content input, .modal-content textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Veena Dhruva</div>
+        <div class="nav-links">
+            <a href="tel:9900457360" class="phone-link">📞 Call Now</a>
+            <a href="#about" style="text-decoration: none; color: var(--text-color); margin-left: 10px;">About</a>
+            <a href="#expertise" style="text-decoration: none; color: var(--text-color); margin-left: 20px;">Expertise</a>
+            <a href="#education" style="text-decoration: none; color: var(--text-color); margin-left: 20px;">Education</a>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <div class="hidden">
+            <h1>Compassionate Care for Meaningful Change</h1>
+            <p>"A passionate counsellor who aims to better the quality of life of those around her."</p>
+            <a href="#" class="cta-button" id="consultation-btn">Request a Consultation</a>
+        </div>
+    </section>
+
+    <section id="about" style="background-color: #ffffff;">
+        <div class="about-container hidden">
+            <div class="about-text">
+                <h2>About Me</h2>
+                <p>Hello, I am Veena Dhruva. As a dedicated counselor, my core philosophy is simple: I aim to better the quality of life of those around me. I believe that with the right support, everyone has the capacity for resilience, growth, and meaningful change.</p>
+                <p>I bring a unique, holistic perspective to my practice by combining my Master of Science in Psychology & Counselling with my background in Human Resources Management. This dual focus allows me to deeply understand not only the internal emotional challenges my clients face but also the external pressures of career, workplace dynamics, and life transitions.</p>
+                <p>Whether you are navigating a personal crisis, seeking mental health support, or looking for coaching and mentoring to achieve your goals, my approach is rooted in empathy, active listening, and evidence-based care. I strive to provide a safe, non-judgmental space where we can work collaboratively to uncover your path forward.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="expertise" style="background-color: #f9f9f9;">
+        <div class="hidden">
+            <h2>Areas of Expertise</h2>
+            <p>Dedicated support for your emotional and psychological well-being.</p>
+        </div>
+        <div class="grid-container">
+            <div class="card hidden delay-1">
+                <h3>Mental Health & General Counseling</h3>
+                <p>Providing dedicated support for emotional well-being and broad-based counseling services.</p>
+            </div>
+            <div class="card hidden delay-2">
+                <h3>Crisis Management</h3>
+                <p>Equipped to help clients navigate severe distress and acute critical situations.</p>
+            </div>
+            <div class="card hidden delay-3">
+                <h3>Coaching & Mentoring</h3>
+                <p>Guiding individuals toward personal development and achieving their life goals.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" style="background-color: #ffffff;">
+        <div class="hidden">
+            <h2>Credentials & Education</h2>
+        </div>
+        <div class="grid-container">
+            <div class="card hidden delay-1">
+                <h3>Master of Science - Psychology, Counselling</h3>
+                <p><strong>Karnataka State Open University</strong><br>May 2012 - May 2014</p>
+            </div>
+            <div class="card hidden delay-2">
+                <h3>Master of Business Administration (MBA)</h3>
+                <p><strong>Symbiosis Centre for Distance Learning</strong><br>Human Resources Management / Personnel Administration<br>May 1999 - May 2001</p>
+            </div>
+            <div class="card hidden delay-3">
+                <h3>Bachelors of Business Management</h3>
+                <p><strong>Sri Vivekananda College of Arts, Science & Commerce</strong><br>Jun 1996 - May 1999</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h3>Veena Dhruva, Counselor</h3>
+        <p style="margin-bottom: 5px;"><strong>Phone:</strong> <a href="tel:9900457360">Click here to call</a> | <strong>Email:</strong> <a href="mailto:veenadhruva80@gmail.com">veenadhruva80@gmail.com</a></p>
+        <p style="font-size: 0.85rem; margin-top: 20px; opacity: 0.8;">If you are experiencing a mental health emergency, please reach out through call or my mail.</p>
+    </footer>
+
+    <div id="email-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3>Request a Consultation</h3>
+            <p>Please fill out the details below and we will get back to you.</p>
+            <input type="text" id="user-name-input" placeholder="Your Name" required>
+            <input type="email" id="user-email-input" placeholder="yourname@example.com" required>
+            <textarea id="user-message-input" placeholder="How can I help you?" rows="4" style="font-family: inherit; resize: vertical;"></textarea>
+            <div style="display: flex; gap: 10px; justify-content: center; margin-top: 10px;">
+                <button id="submit-email" class="cta-button" style="border: none; cursor: pointer;">Send Request</button>
+                <button id="close-modal" style="background: #eee; color: #333; border: none; padding: 12px 25px; border-radius: 25px; cursor: pointer; font-size: 1.1rem;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const consultationBtn = document.getElementById('consultation-btn');
+            const modal = document.getElementById('email-modal');
+            const closeBtn = document.getElementById('close-modal');
+            const submitBtn = document.getElementById('submit-email');
+            const emailInput = document.getElementById('user-email-input');
+            const nameInput = document.getElementById('user-name-input');
+            const messageInput = document.getElementById('user-message-input');
+
+            consultationBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                modal.style.display = 'flex';
+                nameInput.focus();
+            });
+
+            closeBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+
+            submitBtn.addEventListener('click', () => {
+                const userName = nameInput.value.trim();
+                const userEmail = emailInput.value.trim();
+                const userMessage = messageInput.value.trim();
+
+                if (userName && userEmail && userEmail.includes('@')) {
+                    const subject = encodeURIComponent(`Consultation Request from ${userName}`);
+                    const body = encodeURIComponent(`Name: ${userName}\nEmail: ${userEmail}\n\nMessage:\n${userMessage}`);
+                    window.location.href = `mailto:veenadhruva80@gmail.com?subject=${subject}&body=${body}`;
+                    modal.style.display = 'none';
+                    // Clear inputs for next time
+                    nameInput.value = '';
+                    emailInput.value = '';
+                    messageInput.value = '';
+                } else {
+                    alert("Please enter your name and a valid email address.");
+                }
+            });
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Run animation once
+                    }
+                });
+            }, observerOptions);
+
+            const hiddenElements = document.querySelectorAll('.hidden');
+            hiddenElements.forEach((el) => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
